@@ -171,7 +171,87 @@ section{padding:clamp(80px,11vw,150px) clamp(20px,6vw,90px);position:relative;z-
   animation:spin 10s linear infinite;pointer-events:none}
 .pipe h3{font-size:1.3rem;font-weight:600;letter-spacing:.01em}
 .pipe .fig{font-size:.8rem;letter-spacing:.2em;color:var(--honey);text-transform:uppercase;margin-bottom:8px;font-style:italic}
-.flow{margin-top:26px;display:grid;gap:10px;position:relative;z-index:1}
+.flow{margin-top:0;display:grid;gap:10px;position:relative;z-index:1;align-self:center;
+  transition:opacity .5s cubic-bezier(.2,.8,.2,1),transform .55s cubic-bezier(.2,.8,.2,1),visibility .5s}
+
+/* ---------- n8n workflow canvas (plays when gate opens) ---------- */
+.stage{display:grid;margin-top:26px;position:relative;z-index:1}
+.stage>*{grid-area:1/1}
+.n8n-wrap{display:grid;grid-template-rows:0fr;visibility:hidden;
+  transition:grid-template-rows .8s cubic-bezier(.2,.8,.2,1),visibility .8s}
+.n8n-inner{overflow:hidden;min-height:0}
+.pipe.gate-open .n8n-wrap{grid-template-rows:1fr;visibility:visible}
+.pipe.gate-open .flow{opacity:0;visibility:hidden;transform:scale(.96);pointer-events:none}
+.n8n{opacity:0;transform:translateY(18px) scale(.975);
+  transition:opacity .55s .1s,transform .8s cubic-bezier(.2,.8,.2,1) .06s}
+.pipe.gate-open .n8n{opacity:1;transform:none}
+.n8n-bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;row-gap:7px;padding:0 4px 12px;font-family:var(--mono);
+  font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cream-dim)}
+.n8n-arm{font-family:var(--mono);font-size:.56rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cream);
+  background:rgba(255,155,61,.1);border:1px solid var(--line);border-radius:999px;padding:4px 10px;cursor:pointer;white-space:nowrap;
+  transition:border-color .3s,color .3s,background .3s}
+.n8n-arm:hover{border-color:var(--ember);color:var(--honey);background:rgba(255,155,61,.2)}
+.nn.n5{cursor:pointer}
+#wfGate:hover .card{stroke:var(--ember)}
+.n8n-dots{display:flex;gap:5px}
+.n8n-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,155,61,.3)}
+.n8n-dots i:nth-child(1){background:var(--ember)}
+.n8n-dots i:nth-child(2){background:rgba(255,196,107,.6)}
+.n8n-name{color:var(--honey)}
+.n8n-live{margin-left:auto;display:inline-flex;align-items:center;gap:7px;color:var(--honey)}
+.n8n-live b{width:7px;height:7px;border-radius:50%;background:#59c76f;animation:pulse 1.4s ease-in-out infinite}
+.n8n-stage{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);
+  background:radial-gradient(130% 95% at 15% 8%,rgba(226,98,43,.18),transparent 55%),
+    radial-gradient(90% 80% at 92% 96%,rgba(255,196,107,.09),transparent 60%),rgba(15,7,2,.88);
+  box-shadow:inset 0 0 70px rgba(0,0,0,.6),0 30px 60px -30px rgba(0,0,0,.8)}
+.n8n-stage svg{display:block;width:100%;height:auto}
+.n8n-stage::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
+  background:linear-gradient(112deg,transparent 38%,rgba(255,196,107,.10) 50%,transparent 62%);
+  transform:translateX(-110%)}
+.pipe.gate-open .n8n-stage::after{animation:sweep 6s cubic-bezier(.45,0,.25,1) infinite}
+@keyframes sweep{0%{transform:translateX(-110%)}42%,100%{transform:translateX(110%)}}
+.n8n-stage text{user-select:none;-webkit-user-select:none}
+.wire{fill:none;stroke:rgba(255,180,90,.16);stroke-width:1.4}
+.wire-flow{fill:none;stroke:var(--honey);stroke-width:1.8;stroke-linecap:round;stroke-dasharray:6 94;opacity:.85;
+  filter:drop-shadow(0 0 4px rgba(255,155,61,.9))}
+.pipe.gate-open .wire-flow{animation:wireFlow 1.6s linear infinite}
+@keyframes wireFlow{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
+.port{fill:#1a0d04;stroke:rgba(255,196,107,.55);stroke-width:1.3}
+.nn .card{fill:rgba(22,12,5,.74);stroke:rgba(255,180,90,.22);stroke-width:1;filter:drop-shadow(0 0 0 rgba(255,155,61,0))}
+.nn .ico-bg{fill:rgba(255,155,61,.12);stroke:rgba(255,180,90,.28);stroke-width:1}
+.nn .ico{fill:none;stroke:var(--honey);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nn .knob{fill:var(--honey);stroke:none}
+.nn .ripple{fill:none;stroke:var(--ember);stroke-width:1.4;opacity:0;transform-box:fill-box;transform-origin:center}
+.nn-name{font-family:var(--serif);font-weight:600;font-size:14.5px;fill:var(--cream)}
+.nn-sub{font-family:var(--serif);font-style:italic;font-weight:500;font-size:8.4px;letter-spacing:.15em;fill:rgba(255,196,107,.82)}
+.pipe.gate-open .nn .card{animation:cardFire 6s linear infinite;animation-delay:var(--d)}
+.pipe.gate-open .nn .ico{animation:icoFire 6s linear infinite;animation-delay:var(--d)}
+.pipe.gate-open .nn .ripple{animation:rippleOut 6s linear infinite;animation-delay:var(--d)}
+@keyframes cardFire{
+  0%{stroke:rgba(255,180,90,.22);fill:rgba(22,12,5,.74);filter:drop-shadow(0 0 0 rgba(255,155,61,0))}
+  1.4%{stroke:var(--honey);fill:rgba(66,32,11,.96);filter:drop-shadow(0 0 15px rgba(255,155,61,.8))}
+  5.5%{stroke:var(--ember);fill:rgba(52,25,9,.94);filter:drop-shadow(0 0 9px rgba(255,155,61,.55))}
+  13%{stroke:rgba(255,155,61,.45);fill:rgba(31,18,8,.88);filter:drop-shadow(0 0 0 rgba(255,155,61,0))}
+  100%{stroke:rgba(255,180,90,.22);fill:rgba(22,12,5,.74);filter:drop-shadow(0 0 0 rgba(255,155,61,0))}
+}
+@keyframes icoFire{
+  0%,100%{stroke:var(--honey);filter:drop-shadow(0 0 0 rgba(255,196,107,0))}
+  2%{stroke:#fff1d6;filter:drop-shadow(0 0 7px rgba(255,196,107,.95))}
+  9%{stroke:var(--honey);filter:drop-shadow(0 0 0 rgba(255,196,107,0))}
+}
+@keyframes rippleOut{
+  0%{opacity:.75;transform:scale(1)}
+  11%{opacity:0;transform:scale(1.2)}
+  100%{opacity:0;transform:scale(1)}
+}
+.pkt{pointer-events:none}
+@media(prefers-reduced-motion:reduce){
+  .pkt{display:none}
+  .pipe.gate-open .wire-flow{stroke-dasharray:none;opacity:.4}
+  .pipe.gate-open .n8n-stage::after{display:none}
+  .pipe.gate-open .nn .ripple{display:none}
+  .pipe.gate-open .nn .card{stroke:var(--ember);fill:rgba(31,18,8,.9)}
+}
 .node{border:1px solid var(--line);border-radius:12px;padding:14px 18px;
   font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;display:flex;justify-content:space-between;
   align-items:center;gap:12px;color:var(--cream);transition:.4s;background:rgba(22,12,5,.5);font-weight:500}
@@ -397,17 +477,169 @@ footer.page-end{padding:34px clamp(20px,6vw,90px);border-top:1px solid var(--lin
     <div class="pipe reveal">
       <p class="fig">Fig. 01 — Live pipeline · interactive</p>
       <h3>Flip the gate</h3>
-      <div class="flow" id="flow">
-        <div class="node"><span>WhatsApp · Telegram · Email / RSS</span><b>IN</b></div>
-        <div class="node"><span>Research → Draft → Edit agents</span><b>CrewAI</b></div>
-        <div class="node"><span>Postgres 16 · custom TS nodes</span><b>CORE</b></div>
-        <div class="node gate-node" id="gate" role="switch" aria-checked="false" tabindex="0"
-             aria-label="Human approval gate toggle">
-          <span>HUMAN APPROVAL GATE</span>
-          <span class="switch" aria-hidden="true"></span>
-          <span class="gate-state" id="gateState">ARMED</span>
+      <div class="stage">
+        <div class="flow" id="flow">
+          <div class="node"><span>WhatsApp · Telegram · Email / RSS</span><b>IN</b></div>
+          <div class="node"><span>Research → Draft → Edit agents</span><b>CrewAI</b></div>
+          <div class="node"><span>Postgres 16 · custom TS nodes</span><b>CORE</b></div>
+          <div class="node gate-node" id="gate" role="switch" aria-checked="false" tabindex="0"
+               aria-label="Human approval gate toggle">
+            <span>HUMAN APPROVAL GATE</span>
+            <span class="switch" aria-hidden="true"></span>
+            <span class="gate-state" id="gateState">ARMED</span>
+          </div>
+          <div class="node" id="outNode"><span>Publish · Book · Reply</span><b>OUT</b></div>
         </div>
-        <div class="node" id="outNode"><span>Publish · Book · Reply</span><b>OUT</b></div>
+
+        <div class="n8n-wrap">
+          <div class="n8n-inner">
+            <div class="n8n">
+              <div class="n8n-bar">
+                <span class="n8n-dots"><i></i><i></i><i></i></span>
+                <span class="n8n-name">n8n · content-engine</span>
+                <span class="n8n-live"><b></b>execution running</span>
+                <button type="button" class="n8n-arm" id="wfArm" aria-label="Close the human approval gate and re-arm">↺ re-arm</button>
+              </div>
+              <div class="n8n-stage">
+                <svg viewBox="0 0 520 400" role="img" aria-label="Animated n8n workflow running with the approval gate open">
+                  <defs>
+                    <pattern id="dotGrid" width="14" height="14" patternUnits="userSpaceOnUse">
+                      <circle cx="1.4" cy="1.4" r="1" fill="#ffb45a" fill-opacity=".12"/>
+                    </pattern>
+                    <radialGradient id="pktGrad">
+                      <stop offset="0" stop-color="#fff3da"/>
+                      <stop offset=".45" stop-color="#ffc46b"/>
+                      <stop offset="1" stop-color="#e2622b"/>
+                    </radialGradient>
+                    <filter id="pktGlow" x="-250%" y="-250%" width="600%" height="600%">
+                      <feGaussianBlur stdDeviation="3" result="b"/>
+                      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                    </filter>
+                  </defs>
+                  <rect width="520" height="400" fill="url(#dotGrid)"/>
+
+                  <!-- wires -->
+                  <path id="w1" class="wire" d="M194 67 C 250 67 270 67 326 67"/>
+                  <path id="w2" class="wire" d="M406 94 C 406 122 406 145 406 173"/>
+                  <path id="w3" class="wire" d="M326 200 C 270 200 250 200 194 200"/>
+                  <path id="w4" class="wire" d="M114 227 C 114 258 114 278 114 306"/>
+                  <path id="w5" class="wire" d="M194 333 C 250 333 270 333 326 333"/>
+                  <path class="wire-flow" pathLength="100" d="M194 67 C 250 67 270 67 326 67"/>
+                  <path class="wire-flow" pathLength="100" d="M406 94 C 406 122 406 145 406 173" style="animation-delay:-.3s"/>
+                  <path class="wire-flow" pathLength="100" d="M326 200 C 270 200 250 200 194 200" style="animation-delay:-.6s"/>
+                  <path class="wire-flow" pathLength="100" d="M114 227 C 114 258 114 278 114 306" style="animation-delay:-.9s"/>
+                  <path class="wire-flow" pathLength="100" d="M194 333 C 250 333 270 333 326 333" style="animation-delay:-1.2s"/>
+
+                  <!-- data packets · cycle 6s · windows shifted +0.45s -->
+                  <g class="pkt">
+                    <circle r="10" fill="rgba(255,155,61,.22)">
+                      <animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.095;0.215;1" calcMode="linear"><mpath href="#w1"/></animateMotion>
+                    </circle>
+                    <circle r="4.4" fill="url(#pktGrad)" filter="url(#pktGlow)">
+                      <animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.095;0.215;1" calcMode="linear"><mpath href="#w1"/></animateMotion>
+                    </circle>
+                    <animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;1;0;0" keyTimes="0;0.095;0.215;1" calcMode="discrete"/>
+                  </g>
+                  <g class="pkt">
+                    <circle r="10" fill="rgba(255,155,61,.22)">
+                      <animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.235;0.355;1" calcMode="linear"><mpath href="#w2"/></animateMotion>
+                    </circle>
+                    <circle r="4.4" fill="url(#pktGrad)" filter="url(#pktGlow)">
+                      <animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.235;0.355;1" calcMode="linear"><mpath href="#w2"/></animateMotion>
+                    </circle>
+                    <animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;1;0;0" keyTimes="0;0.235;0.355;1" calcMode="discrete"/>
+                  </g>
+                  <g class="pkt">
+                    <circle r="10" fill="rgba(255,155,61,.22)">
+                      <animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.375;0.495;1" calcMode="linear"><mpath href="#w3"/></animateMotion>
+                    </circle>
+                    <circle r="4.4" fill="url(#pktGrad)" filter="url(#pktGlow)">
+                      <animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.375;0.495;1" calcMode="linear"><mpath href="#w3"/></animateMotion>
+                    </circle>
+                    <animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;1;0;0" keyTimes="0;0.375;0.495;1" calcMode="discrete"/>
+                  </g>
+                  <g class="pkt">
+                    <circle r="10" fill="rgba(255,155,61,.22)">
+                      <animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.515;0.635;1" calcMode="linear"><mpath href="#w4"/></animateMotion>
+                    </circle>
+                    <circle r="4.4" fill="url(#pktGrad)" filter="url(#pktGlow)">
+                      <animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.515;0.635;1" calcMode="linear"><mpath href="#w4"/></animateMotion>
+                    </circle>
+                    <animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;1;0;0" keyTimes="0;0.515;0.635;1" calcMode="discrete"/>
+                  </g>
+                  <g class="pkt">
+                    <circle r="10" fill="rgba(255,155,61,.22)">
+                      <animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.655;0.775;1" calcMode="linear"><mpath href="#w5"/></animateMotion>
+                    </circle>
+                    <circle r="4.4" fill="url(#pktGrad)" filter="url(#pktGlow)">
+                      <animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.655;0.775;1" calcMode="linear"><mpath href="#w5"/></animateMotion>
+                    </circle>
+                    <animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;1;0;0" keyTimes="0;0.655;0.775;1" calcMode="discrete"/>
+                  </g>
+
+                  <!-- nodes -->
+                  <g class="nn n1" style="--d:.45s" transform="translate(34,40)">
+                    <rect class="card" width="160" height="54" rx="12"/>
+                    <rect class="ico-bg" x="10" y="12" width="30" height="30" rx="8"/>
+                    <g class="ico" transform="translate(17,19) scale(.667)"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></g>
+                    <text class="nn-name" x="50" y="25">Trigger</text>
+                    <text class="nn-sub" x="50" y="39">WEBHOOK · RSS</text>
+                    <circle class="port" cx="160" cy="27" r="3.2"/>
+                  </g>
+                  <g class="nn n2" style="--d:1.29s" transform="translate(326,40)">
+                    <rect class="card" width="160" height="54" rx="12"/>
+                    <rect class="ico-bg" x="10" y="12" width="30" height="30" rx="8"/>
+                    <g class="ico" transform="translate(17,19) scale(.667)"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></g>
+                    <text class="nn-name" x="50" y="25">Research</text>
+                    <text class="nn-sub" x="50" y="39">AGENT · CREWAI</text>
+                    <circle class="port" cx="0" cy="27" r="3.2"/>
+                    <circle class="port" cx="80" cy="54" r="3.2"/>
+                  </g>
+                  <g class="nn n3" style="--d:2.13s" transform="translate(326,173)">
+                    <rect class="card" width="160" height="54" rx="12"/>
+                    <rect class="ico-bg" x="10" y="12" width="30" height="30" rx="8"/>
+                    <g class="ico" transform="translate(17,19) scale(.667)"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></g>
+                    <text class="nn-name" x="50" y="25">Draft</text>
+                    <text class="nn-sub" x="50" y="39">AGENT · CREWAI</text>
+                    <circle class="port" cx="80" cy="0" r="3.2"/>
+                    <circle class="port" cx="0" cy="27" r="3.2"/>
+                  </g>
+                  <g class="nn n4" style="--d:2.97s" transform="translate(34,173)">
+                    <rect class="card" width="160" height="54" rx="12"/>
+                    <rect class="ico-bg" x="10" y="12" width="30" height="30" rx="8"/>
+                    <g class="ico" transform="translate(17,19) scale(.667)"><path d="M12 3l1.9 4.7 4.6 1.8-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.8L12 3z"/></g>
+                    <text class="nn-name" x="50" y="25">Edit</text>
+                    <text class="nn-sub" x="50" y="39">AGENT · CREWAI</text>
+                    <circle class="port" cx="160" cy="27" r="3.2"/>
+                    <circle class="port" cx="80" cy="54" r="3.2"/>
+                  </g>
+                  <g class="nn n5" id="wfGate" style="--d:3.81s" transform="translate(34,306)">
+                    <rect class="ripple" width="160" height="54" rx="12"/>
+                    <rect class="card" width="160" height="54" rx="12"/>
+                    <rect class="ico-bg" x="10" y="12" width="30" height="30" rx="8"/>
+                    <g class="ico" transform="translate(17,19) scale(.667)">
+                      <rect x="2" y="6" width="20" height="12" rx="6"/>
+                      <circle class="knob" cx="16" cy="12" r="3.1"/>
+                    </g>
+                    <text class="nn-name" x="50" y="25">Human gate</text>
+                    <text class="nn-sub" x="50" y="39">OPEN · APPROVED</text>
+                    <circle class="port" cx="80" cy="0" r="3.2"/>
+                    <circle class="port" cx="160" cy="27" r="3.2"/>
+                  </g>
+                  <g class="nn n6" style="--d:4.65s" transform="translate(326,306)">
+                    <rect class="ripple" width="160" height="54" rx="12"/>
+                    <rect class="card" width="160" height="54" rx="12"/>
+                    <rect class="ico-bg" x="10" y="12" width="30" height="30" rx="8"/>
+                    <g class="ico" transform="translate(17,19) scale(.667)"><path d="M22 2 11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7Z"/></g>
+                    <text class="nn-name" x="50" y="25">Publish</text>
+                    <text class="nn-sub" x="50" y="39">BOOK · REPLY</text>
+                    <circle class="port" cx="0" cy="27" r="3.2"/>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
       <p class="pipe-note" id="pipeNote">Gate armed — outbound actions are holding for a human.</p>
     </div>
@@ -672,18 +904,29 @@ hf?.addEventListener('pointermove', e => {
 });
 hf?.addEventListener('pointerleave', () => hf.style.transform = '');
 
-/* ============ interactive gate ============ */
+/* ============ interactive gate + n8n workflow cinematic ============ */
 const gate = document.getElementById('gate');
+const pipe = gate?.closest('.pipe');
+const wfSvg = document.querySelector('.n8n-stage svg');
+if (wfSvg) wfSvg.pauseAnimations();
 gate?.addEventListener('click', () => {
   const on = gate.classList.toggle('on');
   gate.setAttribute('aria-checked', on);
+  pipe?.classList.toggle('gate-open', on);
+  if (wfSvg) {
+    if (on) { wfSvg.setCurrentTime(0); wfSvg.unpauseAnimations(); }
+    else { wfSvg.pauseAnimations(); }
+  }
   document.getElementById('gateState').textContent = on ? 'OPEN' : 'ARMED';
   document.querySelectorAll('#flow .node:not(.gate-node)').forEach(n => n.classList.toggle('lit', on));
   document.getElementById('pipeNote').textContent = on
-    ? 'Gate open — approved actions flow out. (In production, only you hold this key.)'
+    ? 'Gate open — approved actions flow out. Workflow running: Trigger → Research → Draft → Edit → Human gate → Publish.'
     : 'Gate armed — outbound actions are holding for a human.';
 });
 gate?.addEventListener('keydown', e => { if (e.key===' '||e.key==='Enter'){ e.preventDefault(); gate.click(); }});
+/* re-arm controls inside the n8n canvas (close the gate again) */
+document.getElementById('wfArm')?.addEventListener('click', () => gate?.click());
+document.getElementById('wfGate')?.addEventListener('click', () => gate?.click());
 
 /* ============ counters ============ */
 const cio = new IntersectionObserver(es => es.forEach(e => {
