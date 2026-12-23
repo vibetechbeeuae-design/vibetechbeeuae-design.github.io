@@ -115,6 +115,25 @@ h1 em{font-style:italic}
   box-shadow:0 14px 40px -12px rgba(226,98,43,.65)}
 .btn.solid:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 22px 50px -12px rgba(226,98,43,.8)}
 .btn.ghost:hover{border-color:var(--ember);color:var(--honey);transform:translateY(-3px)}
+/* floating tech icons over the portrait — glow & fade one by one */
+.float-icons{position:absolute;inset:0;z-index:4;pointer-events:none}
+.fico{position:absolute;display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cream);
+  background:rgba(22,12,5,.72);border:1px solid var(--line);border-radius:999px;padding:7px 13px;
+  backdrop-filter:blur(8px);opacity:.5;white-space:nowrap;
+  box-shadow:0 10px 30px -10px rgba(0,0,0,.7);
+  animation:iconGlow 7.5s ease-in-out infinite;animation-delay:var(--d)}
+.fico i{width:8px;height:8px;border-radius:50%;background:var(--honey);flex:none;box-shadow:0 0 6px rgba(255,196,107,.8)}
+@keyframes iconGlow{
+  0%,38%,100%{opacity:.5;border-color:var(--line);box-shadow:0 10px 30px -10px rgba(0,0,0,.7)}
+  12%,24%{opacity:1;border-color:var(--ember);transform:scale(1.06);
+    box-shadow:0 0 28px rgba(255,155,61,.6),0 10px 30px -10px rgba(0,0,0,.7)}
+}
+.fico i{animation:dotPulse 7.5s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes dotPulse{
+  0%,38%,100%{background:var(--honey);box-shadow:0 0 6px rgba(255,196,107,.8)}
+  12%,24%{background:#fff1d6;box-shadow:0 0 14px rgba(255,196,107,1)}
+}
 /* portrait art */
 .art-frame{position:relative;border-radius:24px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.8),0 0 0 1px var(--line);
   opacity:0;animation:fadeUp 1.2s .5s forwards;transform-style:preserve-3d}
@@ -445,6 +464,13 @@ footer.page-end{padding:34px clamp(20px,6vw,90px);border-top:1px solid var(--lin
       </text>
       <text x="50" y="58" text-anchor="middle" font-size="20" fill="#ff9b3d">🔥</text>
     </svg>
+    <div class="float-icons" aria-hidden="true">
+      <span class="fico" style="--d:0s;   top:10%; left:6%;">n8n</span>
+      <span class="fico" style="--d:1.5s; top:30%; right:5%;">CrewAI</span>
+      <span class="fico" style="--d:3s;   top:52%; left:5%;">OpenRouter</span>
+      <span class="fico" style="--d:4.5s; bottom:26%; right:7%;">Supabase</span>
+      <span class="fico" style="--d:6s;   bottom:8%; left:30%;">Postgres 16</span>
+    </div>
   </div>
 </header>
 
